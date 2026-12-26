@@ -13,18 +13,20 @@
         "coverage": "vitest run --coverage"
     },
     "dependencies": {
-        "@fluentui/web-components": "^2.6.1",
+        "@fluentui/web-components": "^3.3.0",
+        "@microsoft/fast-element": "^3.1.4",
+        "@microsoft/focusgroup-polyfill": "^1.6.0",
         "canvas-confetti": "^1.9.4",
         "lit": "^3.3.3",
         "shufflr": "^2.0.18"
     },
     "devDependencies": {
         "@types/canvas-confetti": "^1.9.0",
-        "@vitest/coverage-v8": "^4.1.12",
-        "jsdom": "^29.1.1",
-        "typescript": "^6.0.3",
+        "@vitest/coverage-v8": "^5.1.2",
+        "jsdom": "^31.3.0",
+        "typescript": "^7.1.2",
         "vite": "^8.4.6",
-        "vitest": "^4.1.12"
+        "vitest": "^5.1.2"
     },
     "pnpm": {
         "overrides": {

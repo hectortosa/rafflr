@@ -1,9 +1,6 @@
-import {
-    fluentButton,
-    fluentMenu,
-    fluentMenuItem,
-    provideFluentDesignSystem
-} from "@fluentui/web-components";
+import '@fluentui/web-components/button.js';
+import '@fluentui/web-components/menu.js';
+import '@fluentui/web-components/menu-item.js';
 import { LitElement, css, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { shuffle } from 'shufflr';
@@ -16,13 +13,6 @@ import './random-teams';
 import './shuffle-order';
 import { buttonStyles } from './styles/button-styles';
 import { linkStyles } from './styles/link-styles';
-
-provideFluentDesignSystem()
-    .register(
-        fluentButton(),
-        fluentMenu(),
-        fluentMenuItem()
-    );
 
 @customElement('rafflr-app')
 export class RafflrApp extends LitElement {
