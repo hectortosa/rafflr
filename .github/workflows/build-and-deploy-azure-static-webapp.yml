@@ -39,6 +39,12 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E Test
+        run: pnpm test:e2e
+
       - name: Deploy
         if: github.event_name != 'pull_request'
         id: deploy
