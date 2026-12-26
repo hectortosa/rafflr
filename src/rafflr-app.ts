@@ -99,14 +99,8 @@ export class RafflrApp extends LitElement {
             color: #24d1db;
             justify-content: space-around;
         }
-        fluent-menu {
-            display: none;
+        .menu-list {
             background-color: #24d1db;
-            position: absolute;
-            transition: opacity 0.3s ease-in-out;
-        }
-        fluent-menu.show {
-            display: block;
         }
         fluent-menu-item {
             background-color: #24d1db;
@@ -167,7 +161,16 @@ export class RafflrApp extends LitElement {
         return html`
             <header>
                 <div class="header-left">
-                    <fluent-button class="header-left-menu" @click=${this._toggleMenu}>Menu</fluent-button>
+                    <fluent-menu>
+                        <fluent-button slot="trigger" class="header-left-menu">Menu</fluent-button>
+                        <div class="menu-list">
+                            <fluent-menu-item id="dice-roll" @click=${this._menuItemSelected}>Dice Roll</fluent-menu-item>
+                            <fluent-menu-item id="lucky-one" @click=${this._menuItemSelected}>Lucky One</fluent-menu-item>
+                            <fluent-menu-item id="prize-raffle" @click=${this._menuItemSelected}>Prize Raffle</fluent-menu-item>
+                            <fluent-menu-item id="random-teams" @click=${this._menuItemSelected}>Random Teams</fluent-menu-item>
+                            <fluent-menu-item id="shuffle-order" @click=${this._menuItemSelected}>Shuffle Order</fluent-menu-item>
+                        </div>
+                    </fluent-menu>
                     <img class="header-left-logo" src=${rafflrNoBgUrl} alt="Rafflr Logo">
                     <h1 class="header-left-title">Rafflr</h1>
                 </div>
@@ -178,13 +181,6 @@ export class RafflrApp extends LitElement {
                     <a class="end" target="_blank" href="https://github.com/hectortosa/rafflr/issues/new?assignees=hectortosa&labels=feature+request&projects=&template=request-new-feature.md&title=I+would+like+the+app+to+do..." alt="Request new feature">💡</a>
                 </div>
             </header>
-            <fluent-menu>
-                <fluent-menu-item id="dice-roll" @click=${this._menuItemSelected}>Dice Roll</fluent-menu-item>
-                <fluent-menu-item id="lucky-one" @click=${this._menuItemSelected}>Lucky One</fluent-menu-item>
-                <fluent-menu-item id="prize-raffle" @click=${this._menuItemSelected}>Prize Raffle</fluent-menu-item>
-                <fluent-menu-item id="random-teams" @click=${this._menuItemSelected}>Random Teams</fluent-menu-item>
-                <fluent-menu-item id="shuffle-order" @click=${this._menuItemSelected}>Shuffle Order</fluent-menu-item>
-            </fluent-menu>
             <div @setup-saved=${this._onSaved} class="content">
                 ${appSelected}
             </div>
@@ -194,16 +190,9 @@ export class RafflrApp extends LitElement {
         `;
     }
 
-    private _toggleMenu() {
-        const menu = this.shadowRoot?.querySelector('fluent-menu');
-        menu?.classList.toggle('show');
-    }
-
     private _menuItemSelected(e: CustomEvent) {
         const menuItem = (e.target as HTMLLinkElement);
         this._selectedMenu = menuItem.id;
-
-        this._toggleMenu();
 
         // Update the URL
         const url = new URL(window.location.href);
