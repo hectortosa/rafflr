@@ -1,10 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import {
-  provideFluentDesignSystem,
-  fluentTooltip
-} from "@fluentui/web-components";
+import '@fluentui/web-components/tooltip.js';
 
 import confetti from 'canvas-confetti';
 
@@ -21,11 +18,6 @@ import {
 import { buttonStyles } from './styles/button-styles';
 import { linkStyles } from './styles/link-styles';
 import { inputStyles } from './styles/input-styles';
-
-provideFluentDesignSystem()
-  .register(
-    fluentTooltip()
-  );
 
 @customElement('dice-roll')
 export class DiceRoll extends LitElement {
